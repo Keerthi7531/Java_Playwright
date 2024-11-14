@@ -15,10 +15,5 @@ public class Iframe {
         messagebox.fill("qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqquuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuueeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeennnnnnnnnnnnnnnnnnnnnnnnndddddddddddddddddddddm");
 
 
-
-
-
-
-
     }
 }
