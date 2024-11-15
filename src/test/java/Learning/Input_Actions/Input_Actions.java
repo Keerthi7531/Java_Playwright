@@ -1,4 +1,4 @@
-package Input_Actions;
+package Learning.Input_Actions;
 
 import com.microsoft.playwright.*;
 

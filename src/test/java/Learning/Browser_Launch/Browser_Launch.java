@@ -1,4 +1,4 @@
-package Browser_Launch;
+package Learning.Browser_Launch;
 
 import com.microsoft.playwright.Browser;
 import com.microsoft.playwright.BrowserType;
@@ -20,7 +20,6 @@ public class Browser_Launch {
         page.click("//span[contains(.,\"Login\")]");
         assertThat(page).hasTitle("Account Login");
         page.click("//a[contains(.,\"Newsletter\")]");
-
         playwright.close();
 
 
