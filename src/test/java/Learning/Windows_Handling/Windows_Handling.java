@@ -45,6 +45,8 @@ public class Windows_Handling {
             System.out.println(tab.title());
         });
 
+        multipage.close();
+        page.close();
         playwright.close();
 
 

@@ -24,6 +24,7 @@ public class Iframe {
         FrameLocator nestedfram1 = frame1.frameLocator("//iframe[@class=\"has-background-white\"]");
         nestedfram1.getByPlaceholder("Enter email").fill("hey value entered");
 
+        page.close();
         playwright.close();
 
 

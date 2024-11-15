@@ -20,6 +20,9 @@ public class Browser_Launch {
         page.click("//span[contains(.,\"Login\")]");
         assertThat(page).hasTitle("Account Login");
         page.click("//a[contains(.,\"Newsletter\")]");
+
+        page.close();
+        browser.close();
         playwright.close();
 
 

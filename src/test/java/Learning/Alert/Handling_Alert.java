@@ -42,6 +42,7 @@ public class Handling_Alert {
         page.navigate("https://the-internet.herokuapp.com/basic_auth");
         System.out.println(page.locator("h3").textContent());
 
+        page.close();
         playwright.close();
 
     }

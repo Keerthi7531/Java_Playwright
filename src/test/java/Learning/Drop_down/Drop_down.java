@@ -39,13 +39,13 @@ public class Drop_down {
         Locator list = page.locator("//span[@class=\"select2-selection select2-selection--multiple\"]");
         list.click();
 
-        String[] optionss = {"Indiana", "Minnesota","Wisconsin"};
+        String[] optionss = {"Indiana", "Minnesota", "Wisconsin"};
         for (String option : optionss) {
             page.locator("//span[@class=\"select2-results\"]/ul/li[contains(.,'" + option + "')]").click();
             list.click();
         }
 
-
+        page.close();
         playwright.close();
 
     }
