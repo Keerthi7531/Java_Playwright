@@ -8,7 +8,7 @@ import POM.Utils.Test_Data;
 public class Sample_Test extends Base_class {
 
     public static void main(String[] args) {
-        Base_class.browser_Launch(Test_Data.Base_Url);
+        Base_class.browser_Launch(Test_Data.browser_name);
         Home_Page.click_profile_menu();
         Home_Page.click_createaccount_link();
         Register_page.create_Account_Form(Test_Data.firstname, Test_Data.lastname, Test_Data.mailid, Test_Data.password);
