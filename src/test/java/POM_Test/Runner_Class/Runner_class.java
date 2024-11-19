@@ -12,14 +12,16 @@ public class Runner_class {
 
     @BeforeClass
     public void before_class() {
-        Base_class.browser_Launch(Test_Data.Base_Url);
+        Base_class.browser_Launch(Test_Data.browser_name);
     }
 
     @Test
     public void main_Test() {
-        Home_Page.click_profile_menu();
-        Home_Page.click_createaccount_link();
-        Register_page.create_Account_Form(Test_Data.firstname, Test_Data.lastname, Test_Data.mailid, Test_Data.password);
+        Home_Page.Verify_logo();
+        Home_Page.verify_nav_bar();
+        Home_Page.verify_search_field("Watch");
+
+
     }
 
     @AfterClass
