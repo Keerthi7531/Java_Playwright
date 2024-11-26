@@ -1,17 +1,20 @@
-package POM.Utils;
+package playwrightFactory;
 
 import com.microsoft.playwright.Browser;
 import com.microsoft.playwright.BrowserType;
 import com.microsoft.playwright.Page;
 import com.microsoft.playwright.Playwright;
 
+import java.util.Properties;
 
-public class Base_class {
+public class PlaywrightFactory {
     public static Page page;
     private static Playwright playwright;
     private static Browser browser;
 
-    public static Page browser_Launch(String browserName) {
+    public static Page browser_Launch(Properties prop) {
+
+        String browserName = prop.getProperty("browser_name");
         playwright = Playwright.create();
 
         switch (browserName.toLowerCase()) {
@@ -29,7 +32,7 @@ public class Base_class {
         }
 
         page = browser.newContext().newPage();
-        page.navigate("https://wearables.in/");
+        page.navigate(prop.getProperty("url"));
         return page;
     }
 
