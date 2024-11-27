@@ -51,13 +51,12 @@ public class Home_Page {
         page.locator(guides_nav).isVisible();
     }
 
-    public void doSearch(String searchInput) {
-//        page.locator(search_icon).click();
+    public String doSearch(String searchInput) {
         page.locator(search_field).click();
         page.locator(search_field).fill(searchInput);
         page.locator(searchfield_submit).click();
-//        assertThat(page.locator(search_result)).hasText("Search results for ");
-        page.locator(search_result).isVisible();
+        String searchurl = page.url();
+        return searchurl;
     }
 
     public Boolean click_AdverticeWithUs() {
