@@ -1,5 +1,6 @@
 package Pages;
 
+import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
 
 public class Home_Page {
@@ -28,6 +29,8 @@ public class Home_Page {
     public String searchfield_submit = "(//button[@type=\"submit\"])[1]";
     public String search_result = "//h1[contains(.,'Search results for')]";
     public String adverticewithus = "//li[contains(.,\"Advertise with us\")]";  //----1
+    public String home_page_title = "//a[contains(.,'Aipower Wearbuds W20 Lite')]";
+    public String smart_watch = "//a[text()='Withings SCAN Smart Watch']";
 
     public void click_profile_menu() {
         page.locator(Signin_menu).click();
@@ -62,6 +65,17 @@ public class Home_Page {
     public Boolean click_AdverticeWithUs() {
         Boolean adv = page.locator(adverticewithus).isVisible();
         return adv;
+    }
+
+    public boolean title_verify() {
+        boolean product = page.locator(home_page_title).isVisible();
+        return product;
+    }
+
+    public void product_search() {
+        Locator search = page.locator(search_field);
+        search.fill("Smart watches");
+        search.press("Enter");
     }
 
 }
