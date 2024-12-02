@@ -43,19 +43,8 @@ public class Cart_Page {
     public String billing_city = "//input[@id=\"TextField38\"]";
     public String billing_phNo = "//input[@id=\"TextField34\"]";
     public String billing_payNowBtn = "//button[@id=\"checkout-pay-button\"]";
-    public String billing_postalCode1222 = "//input[@id=\"TextField37\"]";
-    public String billing_city2212 = "//input[@id=\"TextField38\"]";
-    public String billing_phNo2112 = "//input[@id=\"TextField34\"]";
-    public String billing_payNowBtn212 = "//button[@id=\"checkout-pay-button\"]";
 
     public void addProductToCart() {
-        Locator search = page.locator(search_field);
-        search.fill("Smart Watch");
-        search.press("Enter");
-        page.locator(smartWatch).click();
-        page.locator(addToCartBtn).click();
-    }
-    public void addProductToCart4684() {
         Locator search = page.locator(search_field);
         search.fill("Smart Watch");
         search.press("Enter");
