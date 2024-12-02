@@ -24,4 +24,12 @@ public class RegisterPageTest extends BaseTest {
         String pass = prop.getProperty("password");
         registerPage.Login_Account(email, pass);
     }
+    @Test
+    public void Login_Invalid_Account() {
+        registerPage = new Register_page(page);
+        String invalid_email = prop.getProperty("mailid");
+        String invalid_pass = prop.getProperty("password");
+        registerPage.login_invalid_account(invalid_email, invalid_pass);
+
+    }
 }
