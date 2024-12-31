@@ -37,5 +37,11 @@ public class Register_page {
         page.locator(login_btn).click();
 
     }
+    public void login_invalid_account(String invalid_mailid, String invalid_pass) {
+        page.locator(signin_btn).click();
+        page.locator(login_email_address).fill(invalid_mailid);
+        page.locator(login_password).fill(invalid_pass);
+        page.locator(login_btn).click();
 
+    }
 }

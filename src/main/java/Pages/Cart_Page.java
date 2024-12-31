@@ -3,6 +3,7 @@ package Pages;
 
 import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
+import com.microsoft.playwright.options.WaitForSelectorState;
 
 public class Cart_Page {
     private Page page = null;
@@ -25,7 +26,7 @@ public class Cart_Page {
     public String personal_address = "//input[@placeholder=\"Address\"]";
     public String apartment_address = "//input[@id=\"TextField3\"]";
     public String phone_number = "//input[@placeholder=\"Phone\"]";
-    public String confirmationMessage = "#cart-confirmation";
+    public String view_cart_button = "//a[text()='View my cart']";
     public String saveTextBox = "(//input[@type=\"checkbox\"])[2]";
     public String payment_upiBtn = "//img[@alt=\"upi\"]";
     public String payment_visaBtn = "//img[@alt=\"visa\"]";
@@ -43,6 +44,9 @@ public class Cart_Page {
     public String billing_city = "//input[@id=\"TextField38\"]";
     public String billing_phNo = "//input[@id=\"TextField34\"]";
     public String billing_payNowBtn = "//button[@id=\"checkout-pay-button\"]";
+    public String remove_button = "//span[text()='Remove']";
+    public String close_button = "(//a[text()='Close'])[17]";
+    public String home_page_logo = "//img[@class=\"logo-img\"]";
 
     public void addProductToCart() {
         Locator search = page.locator(search_field);
@@ -50,11 +54,24 @@ public class Cart_Page {
         search.press("Enter");
         page.locator(smartWatch).click();
         page.locator(addToCartBtn).click();
+        Locator view_btn = page.locator(view_cart_button);
+        page.waitForSelector(view_cart_button, new Page.WaitForSelectorOptions().setState(WaitForSelectorState.VISIBLE));
+        if (view_btn.isVisible()) {
+            System.out.println("View cart button is visible.");
+        } else {
+            System.out.println("View cart button is not visible.");
+        }
+        page.waitForTimeout(1000);
+        page.locator(close_button).click();
+//        Navigate to the home page
+        page.locator(home_page_logo).click();
     }
 
     public boolean isProductAddedToCart() {
-        return page.locator(confirmationMessage).isVisible();
+        page.waitForSelector(view_cart_button, new Page.WaitForSelectorOptions().setTimeout(5000));
+        return page.locator(view_cart_button).isVisible();
     }
+
 
     public void checkout_page(String mailid, String fname, String lname, String company_name, String address,
                               String apt_address, String phn_no) {

@@ -11,7 +11,7 @@ public class ConfigReader {
     public Properties configReader() {
         properties = new Properties();
         try {
-            FileInputStream fis = new FileInputStream("C:\\Users\\User\\IdeaProjects\\Java with Playwright\\src\\test\\java\\data\\config.properties");
+            FileInputStream fis = new FileInputStream("src\\test\\java\\data\\config.properties");
             properties.load(fis);
         } catch (FileNotFoundException e) {
             e.printStackTrace();
