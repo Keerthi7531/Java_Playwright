@@ -10,6 +10,7 @@ public class CartPageTest extends BaseTest {
     @Test
     public void Add_Product_To_Cart() {
         cartPage.addProductToCart();
+//        Check the page was navigated
     }
 
     @Test

@@ -63,6 +63,7 @@ public class Cart_Page {
         }
         page.waitForTimeout(1000);
         page.locator(close_button).click();
+//        Navigate to the home page
         page.locator(home_page_logo).click();
     }
 
