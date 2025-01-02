@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+<suite name="Cartpage test classes ">
+    <test name="Testing the Cartpage functionalities" parallel="methods">
+        <classes>
+            <class name="tests.CartPageTest">
+                <methods>
+                    <include name="Add_Product_To_Cart"/>
+                    <include name="CheckoutPage"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+</suite>
