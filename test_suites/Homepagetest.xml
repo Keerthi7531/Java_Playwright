@@ -6,7 +6,8 @@
             <class name="tests.HomePageTest">
                 <methods>
                     <include name="verify_HeaderSection"/>
-
+                    <include name="title_verify_test"/>
+                    <include name="Product_Search"/>
                 </methods>
             </class>
         </classes>
