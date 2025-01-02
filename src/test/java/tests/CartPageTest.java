@@ -6,6 +6,7 @@ import org.testng.annotations.Test;
 import Pages.Cart_Page;
 
 public class CartPageTest extends BaseTest {
+    protected  Cart_Page cartPage;
 
     @Test
     public void Add_Product_To_Cart() {
