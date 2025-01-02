@@ -1,5 +1,6 @@
 package tests;
 
+import Pages.Cart_Page;
 import Pages.Home_Page;
 import Pages.Product_Page;
 import com.microsoft.playwright.Browser;
@@ -21,6 +22,7 @@ public class BaseTest {
     public Page page;
     protected Home_Page homePage;
     protected Product_Page productPage;
+    protected Cart_Page CartPage;
     ConfigReader cr;
     Properties prop;
 
@@ -31,6 +33,7 @@ public class BaseTest {
         page = PlaywrightFactory.browser_Launch(prop);
         homePage = new Home_Page(page);
         productPage = new Product_Page(page);
+        CartPage = new Cart_Page(page);
     }
 
 

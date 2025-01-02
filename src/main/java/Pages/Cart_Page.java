@@ -24,6 +24,7 @@ public class Cart_Page {
     public String last_name = "//input[@placeholder=\"Last name\"]";
     public String company = "//input[@placeholder=\"Company (optional)\"]";
     public String personal_address = "//input[@placeholder=\"Address\"]";
+    public String address_dropdown = "//li[@id=\"shipping-address1-option-0\"]";
     public String apartment_address = "//input[@id=\"TextField3\"]";
     public String phone_number = "//input[@placeholder=\"Phone\"]";
     public String view_cart_button = "//a[text()='View my cart']";
@@ -53,6 +54,7 @@ public class Cart_Page {
         search.fill("Smart Watch");
         search.press("Enter");
         page.locator(smartWatch).click();
+        page.waitForTimeout(1000);
         page.locator(addToCartBtn).click();
         Locator view_btn = page.locator(view_cart_button);
         page.waitForSelector(view_cart_button, new Page.WaitForSelectorOptions().setState(WaitForSelectorState.VISIBLE));
@@ -89,7 +91,10 @@ public class Cart_Page {
         page.locator(last_name).fill(lname);
         page.locator(company).fill(company_name);
         page.locator(personal_address).fill(address);
+        page.locator(address_dropdown).click();
+        page.waitForLoadState();
         page.locator(apartment_address).fill(apt_address);
+        page.waitForTimeout(1000);
         page.locator(phone_number).fill(phn_no);
         page.locator(saveTextBox).click();
         page.locator(shippingRadioBtn).click();

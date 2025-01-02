@@ -10,8 +10,7 @@ public class CartPageTest extends BaseTest {
 
     @Test
     public void Add_Product_To_Cart() {
-        cartPage.addProductToCart();
-//        Check the page was navigated
+        CartPage.addProductToCart();
     }
 
     @Test
@@ -23,7 +22,7 @@ public class CartPageTest extends BaseTest {
         String address = prop.getProperty("address");
         String apt_address = prop.getProperty("apartment_address");
         String phn_no = prop.getProperty("phone_number");
-        cartPage.checkout_page(mailid, fname, lname, companyname, address, apt_address, phn_no);
+        CartPage.checkout_page(mailid, fname, lname, companyname, address, apt_address, phn_no);
     }
 
 }
