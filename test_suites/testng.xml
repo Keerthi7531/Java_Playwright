@@ -5,5 +5,6 @@
         <suite-file path="Homepagetest.xml"/>
         <suite-file path="Registerpagetest.xml"/>
         <suite-file path="Productpagetest.xml"/>
+        <suite-file path="Cartpagetest.xml"/>
     </suite-files>
 </suite>
