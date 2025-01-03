@@ -1,18 +1,13 @@
 package Pages;
 
+import static Locators.ProductPageLocators.*;
 import com.microsoft.playwright.Page;
 
 public class Product_Page {
-    Page page;
-
+    protected Page page = null;
     public Product_Page(Page page) {
         this.page = page;
     }
-
-    public String product_list = "//ul[@id=\"collection\"]/li/following::h3/a";
-    public String description_heading = "//div[@class=\"tabs-inner\"]/h2";
-    public String productprice = "//p[@class=\"s1pr price\"]";
-    public String product_heading = "//h1[@class=\"m5\"]";
 
     public String click_the_product(String selector) {
         page.locator(selector).first().isVisible();

@@ -3,7 +3,7 @@
 <suite name="Product page suite">
     <test name="Testing the Product page functionalities" parallel="methods">
         <classes>
-            <class name="Pages.Register_page">
+            <class name="tests.ProductPageTest">
                 <methods>
                     <include name="View_product_details"/>
                 </methods>

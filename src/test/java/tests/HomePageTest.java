@@ -40,7 +40,6 @@ public class HomePageTest extends BaseTest {
 
         } catch (PlaywrightException e) {
             System.out.println("Product not found in the search result page");
-//            Assert.fail("Product search failed", e);
         }
     }
 
