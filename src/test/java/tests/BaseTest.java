@@ -3,6 +3,7 @@ package tests;
 import Pages.Cart_Page;
 import Pages.Home_Page;
 import Pages.Product_Page;
+import Pages.Register_page;
 import com.microsoft.playwright.Browser;
 import com.microsoft.playwright.Page;
 import com.microsoft.playwright.Playwright;
@@ -23,6 +24,7 @@ public class BaseTest {
     protected Home_Page homePage;
     protected Product_Page productPage;
     protected Cart_Page CartPage;
+    protected Register_page registerPage;
     ConfigReader cr;
     Properties prop;
 
@@ -34,6 +36,7 @@ public class BaseTest {
         homePage = new Home_Page(page);
         productPage = new Product_Page(page);
         CartPage = new Cart_Page(page);
+        registerPage = new Register_page(page);
     }
 
 

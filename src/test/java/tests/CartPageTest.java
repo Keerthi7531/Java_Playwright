@@ -6,7 +6,6 @@ import org.testng.annotations.Test;
 import Pages.Cart_Page;
 
 public class CartPageTest extends BaseTest {
-    protected  Cart_Page cartPage;
 
     @Test
     public void Add_Product_To_Cart() {
@@ -20,9 +19,13 @@ public class CartPageTest extends BaseTest {
         String lname = prop.getProperty("lastname");
         String companyname = prop.getProperty("company_name");
         String address = prop.getProperty("address");
-        String apt_address = prop.getProperty("apartment_address");
         String phn_no = prop.getProperty("phone_number");
-        CartPage.checkout_page(mailid, fname, lname, companyname, address, apt_address, phn_no);
+        CartPage.checkout_page(mailid, fname, lname, companyname, address, phn_no);
+    }
+
+    @Test
+    public void delete_addTo_Cart_product() {
+        CartPage.delete_product();
     }
 
 }
