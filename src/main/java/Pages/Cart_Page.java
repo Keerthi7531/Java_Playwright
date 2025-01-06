@@ -15,9 +15,6 @@ public class Cart_Page {
     }
 
     public void addProductToCart() {
-        Locator search = page.locator(search_field);
-        search.fill("Smart Watch");
-        search.press("Enter");
         Locator product = page.locator(smartWatch);
         product.waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE));
         product.click();
@@ -30,7 +27,6 @@ public class Cart_Page {
         } else {
             System.out.println("View cart button is not visible.");
         }
-
         page.locator(close_button).click();
         page.locator(home_page_logo).click();
         page.waitForTimeout(5000);
@@ -38,9 +34,6 @@ public class Cart_Page {
     }
 
     public void delete_product() {
-        Locator search = page.locator(search_field);
-        search.fill("Smart watches");
-        search.press("Enter");
         page.locator(smartWatch1).click();
         page.locator(addToCartBtn).click();
         page.locator(delete_box).click();
@@ -49,9 +42,6 @@ public class Cart_Page {
     }
 
     public void checkout_page(String mailid, String fname, String lname, String company_name, String address, String phn_no) {
-        Locator search = page.locator(search_field);
-        search.fill("Smart watches");
-        search.press("Enter");
         page.locator(smartWatch2).click();
         page.locator(addToCartBtn).click();
         Locator viewCartButton = page.locator(viewcard_btn);

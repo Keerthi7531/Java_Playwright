@@ -42,6 +42,4 @@ public class HomePageTest extends BaseTest {
             System.out.println("Product not found in the search result page");
         }
     }
-
-
 }

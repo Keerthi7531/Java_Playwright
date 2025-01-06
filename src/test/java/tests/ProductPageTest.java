@@ -4,8 +4,9 @@ import Locators.ProductPageLocators;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
+import static Locators.ProductPageLocators.home_page_logo;
+
 public class ProductPageTest extends BaseTest {
-    public ProductPageLocators productPageLocators = new ProductPageLocators();
 
     @Test
     public void View_product_details() {
@@ -13,16 +14,20 @@ public class ProductPageTest extends BaseTest {
         String url = homePage.doSearch(prop.getProperty("searchdata"));
         Assert.assertEquals(url, "https://wearables.in/search?q=" + "watch");
 
-        String prodname = productPage.click_the_product(productPageLocators.product_list);
+        String prodname = productPage.click_the_product(ProductPageLocators.product_list);
         page.waitForLoadState();
-        Assert.assertEquals(prodname, page.locator(productPageLocators.product_heading).textContent());
+        Assert.assertEquals(prodname, page.locator(ProductPageLocators.product_heading).textContent());
 
         String des = productPage.get_Product_Description();
         Assert.assertNotNull(des);
 
         String prodprice = productPage.get_Product_Price();
         Assert.assertNotNull(prodprice);
+    }
 
+    @Test
+    public void verify_sort_product() {
+        productPage.sort_by_product();
     }
 
 }

@@ -1,10 +1,12 @@
 package Pages;
 
 import static Locators.ProductPageLocators.*;
+
 import com.microsoft.playwright.Page;
 
 public class Product_Page {
     protected Page page = null;
+
     public Product_Page(Page page) {
         this.page = page;
     }
@@ -33,5 +35,13 @@ public class Product_Page {
         return price;
     }
 
-
+    public void sort_by_product() {
+        page.waitForTimeout(1000);
+        page.locator(discover_nav_bar).click();
+        page.locator(gps_tracker_categories).click();
+        page.locator(sort_filter).click();
+        page.locator(sort_option).click();
+        boolean isTextVisible = page.locator(sort_list).isVisible();
+        System.out.println("Sort list visibility: " + isTextVisible);
+    }
 }
