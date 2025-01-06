@@ -7,8 +7,7 @@ import Pages.Register_page;
 import com.microsoft.playwright.Browser;
 import com.microsoft.playwright.Page;
 import com.microsoft.playwright.Playwright;
-import org.testng.annotations.AfterClass;
-import org.testng.annotations.BeforeClass;
+import org.testng.annotations.*;
 import playwrightFactory.ConfigReader;
 import playwrightFactory.PlaywrightFactory;
 

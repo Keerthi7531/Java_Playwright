@@ -1,6 +1,8 @@
 package Pages;
 
 import static Locators.HomePageLocators.*;
+import static Locators.ProductPageLocators.home_page_logo;
+
 import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
 
