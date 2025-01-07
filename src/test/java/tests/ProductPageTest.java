@@ -4,8 +4,6 @@ import Locators.ProductPageLocators;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
-import static Locators.ProductPageLocators.home_page_logo;
-
 public class ProductPageTest extends BaseTest {
 
     @Test
@@ -28,6 +26,10 @@ public class ProductPageTest extends BaseTest {
     @Test
     public void verify_sort_product() {
         productPage.sort_by_product();
+    }
+    @Test
+    public void verify_brand_product(){
+       productPage.brand_by_filter();
     }
 
 }

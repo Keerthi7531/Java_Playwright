@@ -2,6 +2,7 @@ package Pages;
 
 import static Locators.ProductPageLocators.*;
 
+import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
 
 public class Product_Page {
@@ -32,16 +33,32 @@ public class Product_Page {
         page.locator(productprice).isVisible();
         String price = page.locator(productprice).textContent();
         System.out.println("Product price is - " + price);
+        page.locator(home_page_logo).click();
         return price;
     }
 
     public void sort_by_product() {
         page.waitForTimeout(1000);
-        page.locator(discover_nav_bar).click();
-        page.locator(gps_tracker_categories).click();
-        page.locator(sort_filter).click();
-        page.locator(sort_option).click();
-        boolean isTextVisible = page.locator(sort_list).isVisible();
+        page.locator(nav_bar).click();
+        page.locator(running_drack).click();
+        page.locator(sort_by_filter).click();
+        page.locator(sort_AtoZ).click();
+        String isTextVisible = page.locator(sorted_running_product_list).textContent();
         System.out.println("Sort list visibility: " + isTextVisible);
+        page.locator(home_page_logo).click();
+        page.waitForTimeout(1000);
     }
+
+    public void brand_by_filter() {
+        page.waitForTimeout(1000);
+        page.locator(nav_bar).click();
+        page.locator(running_drack).click();
+        page.waitForLoadState();
+        Locator element = page.locator(brand_arion_checkbox);
+        element.click(new Locator.ClickOptions().setForce(true));
+        String Textvisible = page.locator(brand_list_arion).textContent();
+        System.out.println("The brand-filter products is : " + Textvisible);
+        page.locator(home_page_logo).click();
+    }
+
 }
