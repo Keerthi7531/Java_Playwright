@@ -11,4 +11,8 @@ public class ProductPageLocators {
     public static String sort_option = "//a[contains(.,' Alphabetically, A-Z')]";
     public static String sort_list = "//a[contains(.,'AngelSense GPS Tracker for Kids')]";
     public static String home_page_logo = "//img[@class=\"logo-img\"]";
+    public static String minimum_price = "//input[@id=\"min\"]";
+    public static String maximum_price = "//input[@id=\"max\"]";
+    public static String product_price_list = "//div[@class=\"static\"]/p[@class=\"price\"]";
+
 }

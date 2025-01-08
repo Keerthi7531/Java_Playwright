@@ -1,10 +1,14 @@
 package tests;
 
 import Locators.ProductPageLocators;
+import Pages.Home_Page;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
+import java.util.Arrays;
+
 import static Locators.ProductPageLocators.home_page_logo;
+import static Locators.ProductPageLocators.product_price_list;
 
 public class ProductPageTest extends BaseTest {
 
@@ -28,6 +32,14 @@ public class ProductPageTest extends BaseTest {
     @Test
     public void verify_sort_product() {
         productPage.sort_by_product();
+    }
+
+    @Test
+    public void verify_Filtering_Particular_Price_Product() {
+        homePage.doSearch("SmartWatch");
+        boolean price = productPage.sortBy_Particular_Price(20000.00, 80000.00);
+        Assert.assertTrue(price);
+
     }
 
 }
