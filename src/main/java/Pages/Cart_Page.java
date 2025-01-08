@@ -4,8 +4,11 @@ package Pages;
 import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
 import com.microsoft.playwright.options.WaitForSelectorState;
-
+import static Locators.CheckoutPageLocators.*;
 import static Locators.CartPageLocators.*;
+import static Locators.PLPageLocators.*;
+import static Locators.PDPageLocators.*;
+import static Locators.HomePageLocators.*;
 
 public class Cart_Page {
     private Page page = null;
@@ -34,17 +37,17 @@ public class Cart_Page {
     }
 
     public void delete_product() {
-        page.locator(smartWatch1).click();
+        page.locator(prof10_product).click();
         page.locator(addToCartBtn).click();
-        page.locator(delete_box).click();
+        page.locator(minicartremoveproduct).click();
         page.waitForTimeout(1000);
-        page.locator(emptycart_close_button).click();
+        page.locator(minicart_close_button).click();
     }
 
     public void checkout_page(String mailid, String fname, String lname, String company_name, String address, String phn_no) {
-        page.locator(smartWatch2).click();
+        page.locator(ticwatche2_product).click();
         page.locator(addToCartBtn).click();
-        Locator viewCartButton = page.locator(viewcard_btn);
+        Locator viewCartButton = page.locator(viewcart_btn);
         viewCartButton.waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE));
         viewCartButton.click();
         Locator checkoutButton = page.locator(checkout_btn);

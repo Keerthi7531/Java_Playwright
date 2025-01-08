@@ -3,11 +3,12 @@
 <suite name="Product page suite">
     <test name="Testing the Product page functionalities" parallel="methods" thread-count="1">
         <classes>
-            <class name="tests.ProductPageTest">
+            <class name="tests.PDPageTest">
                 <methods>
                     <include name="View_product_details"/>
                     <include name="verify_sort_product"/>
                     <include name="verify_brand_product"/>
+                    <include name="verify_Filtering_Particular_Price_Product"/>
                 </methods>
             </class>
         </classes>

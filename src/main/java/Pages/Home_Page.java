@@ -1,7 +1,6 @@
 package Pages;
 
 import static Locators.HomePageLocators.*;
-import static Locators.ProductPageLocators.home_page_logo;
 
 import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
@@ -26,13 +25,11 @@ public class Home_Page {
     }
 
     public void verify_nav_bar() {
-        page.locator(discover_nav).isVisible();
-        page.locator(designerstraps_nav).isVisible();
-        page.locator(apple_nav).isVisible();
-        page.locator(sports_nav).isVisible();
-        page.locator(news_nav).isVisible();
-        page.locator(reviews_nav).isVisible();
-        page.locator(guides_nav).isVisible();
+        page.locator(smartstyle_nav).isVisible();
+        page.locator(gearup_nav).isVisible();
+        page.locator(techessentials_nav).isVisible();
+        page.locator(lifeoptimized_nav).isVisible();
+        page.locator(playzone_nav).isVisible();
     }
 
     public String doSearch(String searchInput) {

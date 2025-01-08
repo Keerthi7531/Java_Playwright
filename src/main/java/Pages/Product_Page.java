@@ -1,6 +1,8 @@
 package Pages;
 
-import static Locators.ProductPageLocators.*;
+import static Locators.PLPageLocators.*;
+import static Locators.PDPageLocators.*;
+import static Locators.HomePageLocators.*;
 
 import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
@@ -39,8 +41,8 @@ public class Product_Page {
 
     public void sort_by_product() {
         page.waitForTimeout(1000);
-        page.locator(nav_bar).click();
-        page.locator(running_drack).click();
+        page.locator(gearup_nav).click();
+        page.locator(running_subnav).click();
         page.locator(sort_by_filter).click();
         page.locator(sort_AtoZ).click();
         String isTextVisible = page.locator(sorted_running_product_list).textContent();
@@ -51,8 +53,8 @@ public class Product_Page {
 
     public void brand_by_filter() {
         page.waitForTimeout(1000);
-        page.locator(nav_bar).click();
-        page.locator(running_drack).click();
+        page.locator(gearup_nav).click();
+        page.locator(running_subnav).click();
         page.waitForLoadState();
         Locator element = page.locator(brand_arion_checkbox);
         element.click(new Locator.ClickOptions().setForce(true));
