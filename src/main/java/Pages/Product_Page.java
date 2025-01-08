@@ -59,6 +59,35 @@ public class Product_Page {
         String Textvisible = page.locator(brand_list_arion).textContent();
         System.out.println("The brand-filter products is : " + Textvisible);
         page.locator(home_page_logo).click();
+        page.waitForTimeout(20000);
+    }
+
+    public void product_list_view() {
+        page.waitForTimeout(1000);
+        page.locator(nav_bar).click();
+        page.locator(running_drack).click();
+        page.waitForLoadState();
+        page.locator(product_list_view_btn).click();
+        Locator productitem = page.locator(product_list);
+        if (productitem.count() > 0) {
+            System.out.println("list view is active and displays the product list. Total items:" + productitem.count());
+        } else {
+            System.out.println("list view is active and no product items are displayed");
+        }
+    }
+
+    public void product_grid_view() {
+        page.waitForTimeout(1000);
+        page.locator(nav_bar).click();
+        page.locator(running_drack).click();
+        page.waitForLoadState();
+        page.locator(product_grid_view_btn).click();
+        Locator productitem = page.locator(product_list);
+        if (productitem.count() > 0) {
+            System.out.println("Grid view is active and displays the product list. Total items:" + productitem.count());
+        } else {
+            System.out.println("Grid view is active but no product items are displayed");
+        }
     }
 
     public boolean sortBy_Particular_Price(Double min_number, Double max_number) {
