@@ -6,7 +6,7 @@
             <class name="tests.CartPageTest">
                 <methods>
                     <include name="Add_Product_To_Cart"/>
-                       <include name="delete_addTo_Cart_product"/>
+                    <include name="delete_addTo_Cart_product"/>
                     <include name="CheckoutPage"/>
                 </methods>
             </class>
