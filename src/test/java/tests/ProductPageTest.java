@@ -27,6 +27,10 @@ public class ProductPageTest extends BaseTest {
     public void verify_sort_product() {
         productPage.sort_by_product();
     }
+    @Test
+    public void verify_brand_product(){
+       productPage.brand_by_filter();
+    }
 
     @Test
     public void verify_Filtering_Particular_Price_Product() {
