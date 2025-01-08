@@ -63,32 +63,22 @@ public class Product_Page {
         page.waitForTimeout(20000);
     }
 
-    public void product_list_view() {
-        page.waitForTimeout(1000);
-        page.locator(nav_bar).click();
-        page.locator(running_drack).click();
+    public boolean product_list_view() {
+        page.waitForTimeout(100);
+        page.locator(gearup_nav).click();
+        page.locator(running_subnav).click();
         page.waitForLoadState();
-        page.locator(product_list_view_btn).click();
-        Locator productitem = page.locator(product_list);
-        if (productitem.count() > 0) {
-            System.out.println("list view is active and displays the product list. Total items:" + productitem.count());
-        } else {
-            System.out.println("list view is active and no product items are displayed");
-        }
+        page.locator(list_view_btn).click();
+        return page.locator(collection_list).isVisible();
     }
 
-    public void product_grid_view() {
+    public boolean product_grid_view() {
         page.waitForTimeout(1000);
-        page.locator(nav_bar).click();
-        page.locator(running_drack).click();
+        page.locator(gearup_nav).click();
+        page.locator(running_subnav).click();
         page.waitForLoadState();
-        page.locator(product_grid_view_btn).click();
-        Locator productitem = page.locator(product_list);
-        if (productitem.count() > 0) {
-            System.out.println("Grid view is active and displays the product list. Total items:" + productitem.count());
-        } else {
-            System.out.println("Grid view is active but no product items are displayed");
-        }
+        page.locator(grid_view_btn).click();
+        return page.locator(collection_grid).isVisible();
     }
 
     public boolean sortBy_Particular_Price(Double min_number, Double max_number) {
