@@ -9,6 +9,8 @@
                     <include name="verify_sort_product"/>
                     <include name="verify_brand_product"/>
                     <include name="verify_Filtering_Particular_Price_Product"/>
+                    <include name="verify_list_view"/>
+                    <include name="verify_grid_view"/>
                 </methods>
             </class>
         </classes>

@@ -22,7 +22,6 @@ public class Product_Page {
         return prodname;
     }
 
-
     public String get_Product_Description() {
         page.locator(description_heading).first().isVisible();
         String description = page.locator(description_heading).first().textContent();
@@ -61,6 +60,25 @@ public class Product_Page {
         String Textvisible = page.locator(brand_list_arion).textContent();
         System.out.println("The brand-filter products is : " + Textvisible);
         page.locator(home_page_logo).click();
+        page.waitForTimeout(20000);
+    }
+
+    public boolean product_list_view() {
+        page.waitForTimeout(100);
+        page.locator(gearup_nav).click();
+        page.locator(running_subnav).click();
+        page.waitForLoadState();
+        page.locator(list_view_btn).click();
+        return page.locator(collection_list).isVisible();
+    }
+
+    public boolean product_grid_view() {
+        page.waitForTimeout(1000);
+        page.locator(gearup_nav).click();
+        page.locator(running_subnav).click();
+        page.waitForLoadState();
+        page.locator(grid_view_btn).click();
+        return page.locator(collection_grid).isVisible();
     }
 
     public boolean sortBy_Particular_Price(Double min_number, Double max_number) {

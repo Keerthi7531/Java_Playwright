@@ -8,12 +8,14 @@ public class PLPageLocators {
     public static String sorted_running_product_list = "//a[contains(.,'Nurvv Runn Smart Insoles')]";
     public static String brand_arion_checkbox = "(//a[contains(.,'ARION')])[1]";
     public static String brand_list_arion = "//a[contains(.,'ARION Smart Insoles')]";
-    public static String remove_all_brand = "(//a[contains(.,'Remove all filters')])[2]";
     public static String minimum_price = "//input[@id=\"min\"]";
     public static String maximum_price = "//input[@id=\"max\"]";
     public static String smartWatch = "//a[text()='Withings SCAN Smart Watch']";
     public static String product_price_list = "//div[@class=\"static\"]/p[@class=\"price\"]";
     public static String prof10_product = "//a[text()='More Pro FT10 Smart Watch']";
     public static String ticwatche2_product = "//a[text()='Mobvoi - TicWatch E2 OS Smart Watch - Black']";
-
+    public static String grid_view_btn = "//i[@class=\"icon-view-grid\"]";
+    public static String collection_grid = "//ul[@class=\"l4cl\"]";
+    public static String list_view_btn = "//i[@class=\"icon-view-list\"]";
+    public static String collection_list = "//ul[@class=\"l4cl list\"]";
 }
