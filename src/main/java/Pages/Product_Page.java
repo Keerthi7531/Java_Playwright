@@ -6,7 +6,7 @@ import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
 
 public class Product_Page {
-    protected Page page = null;
+    private Page page = null;
 
     public Product_Page(Page page) {
         this.page = page;
@@ -59,6 +59,28 @@ public class Product_Page {
         String Textvisible = page.locator(brand_list_arion).textContent();
         System.out.println("The brand-filter products is : " + Textvisible);
         page.locator(home_page_logo).click();
+    }
+
+    public boolean sortBy_Particular_Price(Double min_number, Double max_number) {
+        String minimum = String.valueOf(min_number);
+        String maximum = String.valueOf(max_number);
+        page.locator(minimum_price).fill(minimum);
+        page.locator(maximum_price).fill(maximum);
+        String MinimumProductPrice = page.locator(product_price_list).first().textContent().replaceAll("[₹,]", "").trim();
+        System.out.println(MinimumProductPrice);
+        String MaximumProductPrice = page.locator(product_price_list).last().textContent().replaceAll("[₹,]", "").trim();
+        System.out.println(MaximumProductPrice);
+        Double minnumber = Double.valueOf(MinimumProductPrice);
+        Double maxnumber = Double.valueOf(MaximumProductPrice);
+
+        if (minnumber >= min_number || maxnumber <= max_number) {
+            System.out.println("Product price is filter under the given price");
+            return true;
+        } else {
+            System.out.println("Product price is not filtered correctly");
+            return false;
+        }
+
     }
 
 }

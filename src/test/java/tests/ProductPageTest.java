@@ -32,4 +32,12 @@ public class ProductPageTest extends BaseTest {
        productPage.brand_by_filter();
     }
 
+    @Test
+    public void verify_Filtering_Particular_Price_Product() {
+        homePage.doSearch("SmartWatch");
+        boolean price = productPage.sortBy_Particular_Price(20000.00, 80000.00);
+        Assert.assertTrue(price);
+
+    }
+
 }

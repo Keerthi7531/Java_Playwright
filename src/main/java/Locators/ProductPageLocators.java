@@ -14,4 +14,8 @@ public class ProductPageLocators {
     public static String brand_arion_checkbox = "(//a[contains(.,'ARION')])[1]";
     public static String brand_list_arion = "//a[contains(.,'ARION Smart Insoles')]";
     public static String remove_all_brand = "(//a[contains(.,'Remove all filters')])[2]";
+    public static String minimum_price = "//input[@id=\"min\"]";
+    public static String maximum_price = "//input[@id=\"max\"]";
+    public static String product_price_list = "//div[@class=\"static\"]/p[@class=\"price\"]";
+  
 }
