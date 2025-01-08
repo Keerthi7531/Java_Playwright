@@ -20,7 +20,6 @@ public class Product_Page {
         return prodname;
     }
 
-
     public String get_Product_Description() {
         page.locator(description_heading).first().isVisible();
         String description = page.locator(description_heading).first().textContent();
