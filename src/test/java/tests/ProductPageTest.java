@@ -1,14 +1,8 @@
 package tests;
 
 import Locators.ProductPageLocators;
-import Pages.Home_Page;
 import org.testng.Assert;
 import org.testng.annotations.Test;
-
-import java.util.Arrays;
-
-import static Locators.ProductPageLocators.home_page_logo;
-import static Locators.ProductPageLocators.product_price_list;
 
 public class ProductPageTest extends BaseTest {
 
