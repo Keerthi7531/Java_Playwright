@@ -42,6 +42,7 @@ public class PDPageTest extends BaseTest {
         Assert.assertTrue(price);
 
     }
+
     @Test
     public void verify_list_view() {
         boolean isCollectionVisible = productPage.product_list_view();
@@ -51,8 +52,13 @@ public class PDPageTest extends BaseTest {
     @Test
     public void verify_Grid_view() {
         boolean isCollectionVisible = productPage.product_grid_view();
-        Assert.assertTrue(isCollectionVisible,"The product collection has not changed to the grid view format.");
+        Assert.assertTrue(isCollectionVisible, "The product collection has not changed to the grid view format.");
     }
 
+    @Test
+    public void remove_all_brand_filter() {
+        boolean current_filter_text = productPage.remove_brand_filter();
+        Assert.assertTrue(current_filter_text, "The current filter product are removed");
+    }
 
 }
