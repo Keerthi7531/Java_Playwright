@@ -54,12 +54,11 @@ public class Product_Page {
         page.waitForTimeout(1000);
         page.locator(gearup_nav).click();
         page.locator(running_subnav).click();
-        page.waitForLoadState();
-        page.locator(brand_arion_checkbox);
+        page.locator(brand_arion_checkbox).click();
         String Textvisible = page.locator(brand_list_arion).textContent();
         System.out.println("The brand-filter products is : " + Textvisible);
         page.locator(home_page_logo).click();
-        page.waitForTimeout(20000);
+        page.waitForTimeout(200);
     }
 
     public boolean product_list_view() {
