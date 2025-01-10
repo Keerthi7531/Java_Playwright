@@ -19,5 +19,7 @@ public class PLPageLocators {
     public static String list_view_btn = "//i[@class=\"icon-view-list\"]";
     public static String collection_list = "//ul[@class=\"l4cl list\"]";
     public static String current_filter_text = "//span[contains(.,'Your current filters')]";
-    public static String remove_brand_all_filters = "//a[@class=\"remove-all\"]";
+    public static String remove_all_filters = "//a[@class=\"remove-all\"]";
+    public static String instock_checkbox = "//ul[@class=\"check\"]/li/label[@class=\"strong\"]";
+    public static String last_stock_product = "(//span[text()='Last stock!'])[1]";
 }

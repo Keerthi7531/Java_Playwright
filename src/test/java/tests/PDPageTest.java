@@ -61,4 +61,9 @@ public class PDPageTest extends BaseTest {
         Assert.assertTrue(current_filter_text, "The current filter product are removed");
     }
 
+    @Test
+    public void filter_stock_products() {
+        boolean stockproducts = productPage.filter_instack_products();
+        Assert.assertTrue(stockproducts,"The stock products are visible");
+    }
 }

@@ -106,7 +106,16 @@ public class Product_Page {
         page.locator(running_subnav).click();
         page.locator(brand_arion_checkbox).click();
         Locator currentfiltertext = page.locator(current_filter_text);
-        page.locator(remove_brand_all_filters).click();
+        page.locator(remove_all_filters).click();
         return currentfiltertext.isVisible();
+    }
+
+    public boolean filter_instack_products() {
+        page.locator(techessentials_nav).click();
+        page.locator(apple_watch_subnav).click();
+        page.locator(instock_checkbox).click();
+        Locator laststock = page.locator(last_stock_product);
+        page.waitForTimeout(1000);
+        return laststock.isVisible();
     }
 }
