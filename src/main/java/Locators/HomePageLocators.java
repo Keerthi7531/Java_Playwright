@@ -15,4 +15,5 @@ public class HomePageLocators {
     public static String searchfield_submit = "(//button[@type=\"submit\"])[1]";
     public static String adverticewithus = "//li[contains(.,\"Advertise with us\")]";  //----1
     public static String home_page_title = "//a[contains(.,'Aipower Wearbuds W20 Lite')]";
+    public static String apple_watch_subnav = "//ul[@data-type=\"horizontal-nav\"]/li/ul/li/ul/li/a[contains(.,'Apple Watch Band')]";
 }

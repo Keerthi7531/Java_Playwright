@@ -11,6 +11,8 @@
                     <include name="verify_Filtering_Particular_Price_Product"/>
                     <include name="verify_list_view"/>
                     <include name="verify_grid_view"/>
+                    <include name="remove_all_brand_filter"/>
+                    <include name="filter_stock_products"/>
                 </methods>
             </class>
         </classes>
