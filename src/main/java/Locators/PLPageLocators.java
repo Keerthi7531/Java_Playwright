@@ -22,4 +22,5 @@ public class PLPageLocators {
     public static String remove_all_filters = "//a[@class=\"remove-all\"]";
     public static String instock_checkbox = "//ul[@class=\"check\"]/li/label[@class=\"strong\"]";
     public static String last_stock_product = "(//span[text()='Last stock!'])[1]";
+    public static String total_product_count = "//main[@id=\"content\"]/div/div/div/ul/li";
 }
