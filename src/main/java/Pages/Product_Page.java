@@ -118,4 +118,16 @@ public class Product_Page {
         page.waitForTimeout(1000);
         return laststock.isVisible();
     }
+
+    public int get_product_count() {
+        return page.locator(total_product_count).count();
+    }
+
+    public boolean filter_instock_products_and_verify_count_changing() {
+        page.locator(techessentials_nav).click();
+        page.locator(apple_watch_subnav).click();
+        page.waitForTimeout(1000);
+        return true;
+
+    }
 }

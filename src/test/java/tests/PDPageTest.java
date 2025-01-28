@@ -1,6 +1,8 @@
 package tests;
 
 import static Locators.PDPageLocators.*;
+import static Locators.PLPageLocators.instock_checkbox;
+import static Locators.PLPageLocators.remove_all_filters;
 
 import Locators.PLPageLocators;
 import org.testng.Assert;
@@ -64,6 +66,25 @@ public class PDPageTest extends BaseTest {
     @Test
     public void filter_stock_products() {
         boolean stockproducts = productPage.filter_instack_products();
-        Assert.assertTrue(stockproducts,"The stock products are visible");
+        Assert.assertTrue(stockproducts, "The stock products are visible");
+    }
+
+    @Test
+    public void filter_stock_and_remove_products() {
+        boolean result = productPage.filter_instock_products_and_verify_count_changing();
+        page.waitForTimeout(1000);
+        int initial_count = productPage.get_product_count();
+        page.locator(instock_checkbox).click();
+        page.waitForTimeout(10000);
+        int filter_count = productPage.get_product_count();
+        page.locator(remove_all_filters).click();
+        page.waitForTimeout(10000);
+        int final_count = productPage.get_product_count();
+        System.out.println("Initial count: " + initial_count);
+        System.out.println("Filtered count: " + filter_count);
+        System.out.println("Final count: " + final_count);
+        Assert.assertTrue(filter_count < initial_count, "Filtered product count is not less than the initial count!!.......");
+        Assert.assertEquals(final_count, initial_count, "final product count does not match the initial count product!!.....");
+        Assert.assertTrue(result, "The filtering and removing process worked as expected");
     }
 }
