@@ -3,7 +3,8 @@ package tests;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
-import Pages.Cart_Page;
+import static Locators.CheckoutPageLocators.*;
+import static Locators.PDPageLocators.*;
 
 public class CartPageTest extends BaseTest {
 
@@ -31,4 +32,20 @@ public class CartPageTest extends BaseTest {
         CartPage.delete_product();
     }
 
+    @Test
+    public void verify_Initial_And_FinalRate_Difference() {
+        int time = 5;
+        CartPage.by_now_product();
+        String initialratecount = page.locator(current_rate).textContent().trim();
+        double initialrate = CartPage.cleanAndParsePrice(initialratecount);
+        System.out.println(initialrate);
+        for (int i = 0; i < time; i++) {
+            page.locator(increase_product_count).click();
+        }
+        page.locator(buy_now_btn).click();
+        String finalratecount = page.locator(total_rate).textContent().trim();
+        double finalrate = CartPage.cleanAndParsePrice(finalratecount);
+        System.out.println(finalrate);
+        Assert.assertNotEquals(initialrate, finalrate, "product rate count should be different after increasing the count");
+    }
 }

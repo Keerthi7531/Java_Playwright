@@ -11,4 +11,5 @@ public class CheckoutPageLocators {
     public static String saveTextBox = "(//input[@type=\"checkbox\"])[2]";
     public static String shippingRadioBtn = "//input[@id=\"billing_address_selector-shipping_address\"]";
     public static String billing_payNowBtn = "//button[@id=\"checkout-pay-button\"]";
+    public static String total_rate = "(//div[@role=\"cell\"])[7]";
 }

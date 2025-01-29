@@ -1,9 +1,7 @@
 package tests;
 
 import static Locators.PDPageLocators.*;
-import static Locators.PLPageLocators.instock_checkbox;
-import static Locators.PLPageLocators.remove_all_filters;
-
+import static Locators.PLPageLocators.*;
 import Locators.PLPageLocators;
 import org.testng.Assert;
 import org.testng.annotations.Test;
