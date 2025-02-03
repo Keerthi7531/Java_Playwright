@@ -8,6 +8,7 @@
                     <include name="Add_Product_To_Cart"/>
                     <include name="delete_addTo_Cart_product"/>
                     <include name="CheckoutPage"/>
+                    <include name="verify_Initial_And_FinalRate_Difference"/>
                 </methods>
             </class>
         </classes>

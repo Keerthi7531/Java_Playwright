@@ -4,6 +4,7 @@ package Pages;
 import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
 import com.microsoft.playwright.options.WaitForSelectorState;
+
 import static Locators.CheckoutPageLocators.*;
 import static Locators.CartPageLocators.*;
 import static Locators.PLPageLocators.*;
@@ -33,7 +34,6 @@ public class Cart_Page {
         page.locator(close_button).click();
         page.locator(home_page_logo).click();
         page.waitForTimeout(5000);
-
     }
 
     public void delete_product() {
@@ -63,6 +63,21 @@ public class Cart_Page {
         page.locator(shippingRadioBtn).click();
         page.locator(billing_payNowBtn).click();
         page.locator(checkout_page_logo).click();
+    }
+
+    public void by_now_product() {
+        page.locator(aipower_product).click();
+        page.waitForTimeout(1000);
+        page.locator(colors_dropdown_btn).click();
+        page.locator(choose_color).click();
+        page.locator(size_dropdown_btn).click();
+        page.locator(choose_size).click();
+        page.waitForTimeout(1000);
+    }
+
+    public double cleanAndParsePrice(String priceText) {
+        // Remove currency symbol and commas, then parse as double
+        return Double.parseDouble(priceText.replaceAll("[^0-9.]", ""));
     }
 }
 

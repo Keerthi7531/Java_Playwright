@@ -7,5 +7,4 @@ public class CartPageLocators {
     public static String checkout_page_logo = "//span[text()='Wearables']";
     public static String minicartremoveproduct = "(//span[text()='Remove'])[1]";
     public static String minicart_close_button = "(//a[text()='Close'])[18]";
-
 }
