@@ -1,12 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
 <suite name="Homepage test classes ">
-    <test name="Testing the Homepage functionalities" parallel="methods">
+    <test name="Testing the Homepage functionalities" parallel="methods" thread-count="1">
         <classes>
             <class name="tests.HomePageTest">
                 <methods>
                     <include name="verify_HeaderSection"/>
-
+                    <include name="title_verify_test"/>
+                    <include name="Product_Search"/>
                 </methods>
             </class>
         </classes>

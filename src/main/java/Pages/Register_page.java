@@ -2,21 +2,15 @@ package Pages;
 
 import com.microsoft.playwright.Page;
 
+import static Locators.RegisterPageLocators.*;
+
 public class Register_page {
+
     private Page page = null;
 
     public Register_page(Page page) {
         this.page = page;
     }
-
-
-    public static String create_acc_page_heading = "//h1[contains(.,\"Don't have an account yet?\")]";
-    public static String firstname = "//input[@id=\"firstName\"]";
-    public static String lastname = "//input[@id=\"lastName\"]";
-    public static String email_address = "//input[@id=\"email_address\"]";
-    public static String password = "//input[@id=\"password\"]";
-    public static String createacc_submit_btn = "//button[contains(.,\"Create account\")]";
-
 
     public void create_Account_Form(String fname, String lname, String mailid, String pass) {
         page.locator(firstname).fill(fname);
@@ -26,5 +20,35 @@ public class Register_page {
         page.locator(createacc_submit_btn).click();
     }
 
+    public void Login_Account(String mailid, String pass) {
+        page.locator(signin_btn).click();
+        page.locator(login_email_address).type(mailid);
+        page.locator(login_password).type(pass);
+        page.locator(login_btn).click();
+        page.waitForTimeout(10000);
 
+    }
+    public void login_invalid_account(String invalid_mailid, String invalid_pass) {
+        page.locator(signin_btn).click();
+        page.locator(login_email_address).fill(invalid_mailid);
+        page.locator(login_password).fill(invalid_pass);
+        page.locator(login_btn).click();
+    }
+
+    public void edit_My_Addresses(){
+        page.waitForLoadState();
+        page.locator(manageaddresses).click();
+        page.click(editaddress);
+        page.fill(address_firstname,"Rajeshkumar");
+        page.fill(address_lastname,"mm");
+        page.fill(company,"Wissend");
+        page.click(countrydropdown);
+        page.click(country_india);
+        page.fill(address1,"sample address for address box");
+        page.fill(zipcode,"600XXX");
+        page.fill(city,"chennai");
+        page.fill(phonenumber,"9876543210");
+        page.click(setdefaultaddress);
+        page.click(saveaddress);
+    }
 }

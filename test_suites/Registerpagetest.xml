@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+<suite name="Registerpage suite">
+    <test name="Testing the Register page functionalities" parallel="methods" thread-count="1">
+        <classes>
+            <class name="Pages.Register_page">
+                <methods>
+                    <include name="Create_Account"/>
+                    <include name="Login_Account"/>
+                    <include name="Login_Invalid_Account"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+</suite>
