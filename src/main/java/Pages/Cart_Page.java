@@ -42,6 +42,7 @@ public class Cart_Page {
         page.locator(minicartremoveproduct).click();
         page.waitForTimeout(1000);
         page.locator(minicart_close_button).click();
+        page.locator(home_page_logo).click();
     }
 
     public void checkout_page(String mailid, String fname, String lname, String company_name, String address, String phn_no) {
@@ -66,6 +67,7 @@ public class Cart_Page {
     }
 
     public void by_now_product() {
+        page.waitForTimeout(1000);
         page.locator(aipower_product).click();
         page.waitForTimeout(1000);
         page.locator(colors_dropdown_btn).click();
