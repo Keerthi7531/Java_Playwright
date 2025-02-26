@@ -52,13 +52,8 @@ public class Product_Page {
 
     public void brand_by_filter() {
         page.waitForTimeout(1000);
-        page.locator(gearup_nav).click();
-        page.locator(running_subnav).click();
-        page.locator(brand_arion_checkbox).click();
-        String Textvisible = page.locator(brand_list_arion).textContent();
-        System.out.println("The brand-filter products is : " + Textvisible);
-        page.locator(home_page_logo).click();
-        page.waitForTimeout(200);
+        page.locator(smartstyle_nav).click();
+        page.locator(smart_watch_subnav).click();
     }
 
     public boolean product_list_view() {
@@ -104,7 +99,7 @@ public class Product_Page {
     public boolean remove_brand_filter() {
         page.locator(gearup_nav).click();
         page.locator(running_subnav).click();
-        page.locator(brand_arion_checkbox).click();
+        page.locator(brand_checkbox).click();
         Locator currentfiltertext = page.locator(current_filter_text);
         page.locator(remove_all_filters).click();
         return currentfiltertext.isVisible();
@@ -128,6 +123,5 @@ public class Product_Page {
         page.locator(apple_watch_subnav).click();
         page.waitForTimeout(1000);
         return true;
-
     }
 }

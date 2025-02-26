@@ -6,8 +6,8 @@ public class PLPageLocators {
     public static String sort_by_filter = "//span[@class=\"bv_mainselect\"]";
     public static String sort_AtoZ = "//a[contains(.,' Alphabetically, A-Z')]";
     public static String sorted_running_product_list = "//a[contains(.,'Nurvv Runn Smart Insoles')]";
-    public static String brand_arion_checkbox = "(//ul[@class=\"check\"]/li)[1]";
-    public static String brand_list_arion = "//a[contains(.,'ARION Smart Insoles')]";
+    public static String brand_checkbox = "(//ul[@class=\"check\"]/li)[2]";
+    public static String brand_list_text = "(//span[@class=\"small\"])[1]";
     public static String minimum_price = "//input[@id=\"min\"]";
     public static String maximum_price = "//input[@id=\"max\"]";
     public static String smartWatch = "//a[text()='Withings SCAN Smart Watch']";
