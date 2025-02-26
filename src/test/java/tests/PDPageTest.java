@@ -1,7 +1,9 @@
 package tests;
 
+import static Locators.HomePageLocators.home_page_logo;
 import static Locators.PDPageLocators.*;
 import static Locators.PLPageLocators.*;
+
 import Locators.PLPageLocators;
 import org.testng.Assert;
 import org.testng.annotations.Test;
@@ -33,6 +35,14 @@ public class PDPageTest extends BaseTest {
     @Test
     public void verify_brand_product() {
         productPage.brand_by_filter();
+        String brandName = page.locator(brand_checkbox).textContent().replaceAll("[0-9.()]", "").trim();
+        page.locator(brand_checkbox).click();
+        page.waitForTimeout(1000);
+        String filterBrandName = page.locator(brand_list_text).textContent().trim();
+        Assert.assertEquals(brandName, filterBrandName, "Brand filter is incorrect!");
+        System.out.println("Selected Brand: " + brandName);
+        System.out.println("Filtered Brand: " + filterBrandName);
+        page.locator(home_page_logo).click();
     }
 
     @Test

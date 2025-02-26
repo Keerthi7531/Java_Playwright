@@ -14,7 +14,6 @@ public class HomePageTest extends BaseTest {
         homePage.Verify_logo();
         String title = page.title();
         System.out.println("Homepage title is = " + title);
-
         homePage.verify_nav_bar();
     }
     @Test
