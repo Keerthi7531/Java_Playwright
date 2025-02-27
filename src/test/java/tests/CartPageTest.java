@@ -16,7 +16,7 @@ public class CartPageTest extends BaseTest {
 
     @Test
     public void CheckoutPage() {
-        String mailid = prop.getProperty("mailid");
+        String mailid = prop.getProperty("validmailid");
         String fname = prop.getProperty("firstname");
         String lname = prop.getProperty("lastname");
         String companyname = prop.getProperty("company_name");
