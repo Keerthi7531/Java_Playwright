@@ -18,5 +18,11 @@ public class HomePageLocators {
     public static String home_page_title = "//a[contains(.,'Aipower Wearbuds W20 Lite')]";
     public static String apple_watch_subnav = "//ul[@data-type=\"horizontal-nav\"]/li/ul/li/ul/li/a[contains(.,'Apple Watch Band')]";
     public static String aipower_product = "//a[text()='Apple Watch Case - RSC - ONYX BLACK']";
+    public static String decline_cookies = "//a[contains(@class,\"cookie-decline\")]";
+    public static String accept_cookies = "//a[contains(@class,\"cookie-accept\")]";
+    public static String cookies_termsofservice = "//a[contains(@title,\"Terms of Service\")]";
+    public static String cookies_privacypolicy = "//div[@id=\"cookie-inner\"]//a[contains(@title,\"Privacy Policy\")]";
+    public static String privacy_policy_heading = "//h1[text()=\"Privacy policy\"]";
+    public static String termpolicyheading = "//h1[text()=\"Terms of service\"]";
 }
 
