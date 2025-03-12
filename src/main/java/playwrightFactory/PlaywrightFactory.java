@@ -1,10 +1,6 @@
 package playwrightFactory;
 
-import com.microsoft.playwright.Browser;
-import com.microsoft.playwright.BrowserType;
-import com.microsoft.playwright.Page;
-import com.microsoft.playwright.Playwright;
-
+import com.microsoft.playwright.*;
 import java.util.Properties;
 
 public class PlaywrightFactory {
@@ -31,7 +27,9 @@ public class PlaywrightFactory {
                 System.out.println("Please enter the valid browser name!!!");
         }
 
-        page = browser.newContext().newPage();
+        BrowserContext context = browser.newContext();
+        context.clearCookies();
+        page = context.newPage();
         page.navigate(prop.getProperty("url"));
         page.setViewportSize(1350, 1750);
         return page;

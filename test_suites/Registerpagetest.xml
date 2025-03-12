@@ -5,6 +5,7 @@
         <classes>
             <class name="tests.RegisterPageTest">
                 <methods>
+                    <include name="verify_TermsAndPolicies"/>
                     <include name="Create_Account"/>
                     <include name="Login_Account"/>
                     <include name="Login_Invalid_Account"/>

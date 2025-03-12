@@ -6,6 +6,8 @@ import com.microsoft.playwright.options.WaitForSelectorState;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
+import java.util.Properties;
+
 public class HomePageTest extends BaseTest {
 
 
@@ -16,6 +18,7 @@ public class HomePageTest extends BaseTest {
         System.out.println("Homepage title is = " + title);
         homePage.verify_nav_bar();
     }
+
     @Test
     public void title_verify_test() {
         String pageTitle = page.title();
@@ -40,5 +43,29 @@ public class HomePageTest extends BaseTest {
         } catch (PlaywrightException e) {
             System.out.println("Product not found in the search result page");
         }
+    }
+
+    @Test
+    public void verify_Accept_Cookies() {
+        boolean value = homePage.accept_Cookies();
+        Assert.assertTrue(value);
+    }
+
+    @Test
+    public void verify_decline_Cookies() {
+        boolean value = homePage.decline_Cookies();
+        Assert.assertTrue(value);
+    }
+
+    @Test
+    public void verify_Privacy_Policy(Properties prop) {
+        String text = homePage.view_Cookies_Privacy_Policy(prop.getProperty(prop.getProperty("privacypolicy_url")));
+        Assert.assertEquals(text, "Privacy policy");
+    }
+
+    @Test
+    public void verify_TermsAndPolicies(Properties prop) {
+        String text = homePage.view_Cookies_TermsAndPolicies(prop.getProperty("termsofservice_url"));
+        Assert.assertEquals(text, "Terms of service");
     }
 }

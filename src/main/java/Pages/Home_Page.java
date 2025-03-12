@@ -4,8 +4,9 @@ import static Locators.HomePageLocators.*;
 
 import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
+import playwrightFactory.PlaywrightFactory;
 
-public class Home_Page {
+public class Home_Page extends PlaywrightFactory {
     private Page page = null;
 
     public Home_Page(Page page) {
@@ -54,6 +55,34 @@ public class Home_Page {
         Locator search = page.locator(search_field);
         search.fill("Smart watches");
         search.press("Enter");
+    }
+
+    public boolean accept_Cookies() {
+        page.locator(accept_cookies).click();
+        return true;
+    }
+
+    public boolean decline_Cookies() {
+        page.locator(decline_cookies).click();
+        return true;
+    }
+
+    public String view_Cookies_Privacy_Policy(String policy) {
+        Page newPage = page.context().waitForPage(() -> {
+            page.locator(cookies_privacypolicy).click();
+        });
+
+        newPage.navigate(policy);
+        return newPage.locator(privacy_policy_heading).textContent();
+    }
+
+    public String view_Cookies_TermsAndPolicies(String termsurl) {
+        Page newPage = page.context().waitForPage(() -> {
+            page.locator(cookies_termsofservice).click();
+        });
+
+        newPage.navigate(termsurl);
+        return newPage.locator(termpolicyheading).textContent();
     }
 
 }

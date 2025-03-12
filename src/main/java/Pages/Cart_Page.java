@@ -67,7 +67,7 @@ public class Cart_Page {
     }
 
     public void by_now_product() {
-        page.waitForTimeout(1000);
+        page.locator(home_page_logo).click();
         page.locator(aipower_product).click();
         page.waitForTimeout(1000);
         page.locator(colors_dropdown_btn).click();

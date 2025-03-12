@@ -26,11 +26,11 @@ public class Register_page {
 
     public void Login_Account(String mailid, String pass) {
         page.locator(signin_btn).click();
-        page.locator(login_email_address).fill(mailid);
-        page.locator(login_password).fill(pass);
+        page.locator(login_email_address).type(mailid);
+        page.locator(login_password).type(pass);
         page.locator(login_btn).click();
         page.locator(home_page_logo).click();
-        page.waitForTimeout(10);
+        page.waitForTimeout(10000);
 
     }
     public void login_invalid_account(String invalid_mailid, String invalid_pass) {
@@ -38,5 +38,23 @@ public class Register_page {
         page.locator(login_email_address).fill(invalid_mailid);
         page.locator(login_password).fill(invalid_pass);
         page.locator(login_btn).click();
+
+    }
+
+    public void edit_My_Addresses(){
+        page.waitForLoadState();
+        page.locator(manageaddresses).click();
+        page.click(editaddress);
+        page.fill(address_firstname,"Rajeshkumar");
+        page.fill(address_lastname,"mm");
+        page.fill(company,"Wissend");
+        page.click(countrydropdown);
+        page.click(country_india);
+        page.fill(address1,"sample address for address box");
+        page.fill(zipcode,"600XXX");
+        page.fill(city,"chennai");
+        page.fill(phonenumber,"9876543210");
+        page.click(setdefaultaddress);
+        page.click(saveaddress);
     }
 }
