@@ -3,7 +3,7 @@
 <suite name="Registerpage suite">
     <test name="Testing the Register page functionalities" parallel="methods" thread-count="1">
         <classes>
-            <class name="Pages.Register_page">
+            <class name="tests.RegisterPageTest">
                 <methods>
                     <include name="Create_Account"/>
                     <include name="Login_Account"/>

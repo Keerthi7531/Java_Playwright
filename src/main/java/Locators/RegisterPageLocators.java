@@ -2,6 +2,7 @@ package Locators;
 
 public class RegisterPageLocators {
     public static String create_acc_page_heading = "//h1[contains(.,\"Don't have an account yet?\")]";
+    public static String create_acc_btn = "(//a[text()='Create account'])[1]";
     public static String firstname = "//input[@id=\"firstName\"]";
     public static String lastname = "//input[@id=\"lastName\"]";
     public static String email_address = "//input[@id=\"email_address\"]";
