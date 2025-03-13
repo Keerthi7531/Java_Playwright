@@ -5,13 +5,13 @@
         <classes>
             <class name="tests.PDPageTest">
                 <methods>
-                    <include name="View_product_details"/>
                     <include name="verify_Privacy_Policy"/>
+                    <include name="View_product_details"/>
                     <include name="verify_sort_product"/>
                     <include name="verify_brand_product"/>
                     <include name="verify_Filtering_Particular_Price_Product"/>
                     <include name="verify_list_view"/>
-                    <include name="verify_grid_view"/>
+                    <include name="verify_Grid_view"/>
                     <include name="remove_all_brand_filter"/>
                     <include name="filter_stock_products"/>
                     <include name="filter_stock_and_remove_products"/>

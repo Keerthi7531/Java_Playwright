@@ -7,6 +7,7 @@ import static Locators.PLPageLocators.*;
 import Locators.PLPageLocators;
 import org.testng.Assert;
 import org.testng.annotations.Test;
+import java.util.Properties;
 
 public class PDPageTest extends BaseTest {
 
@@ -95,4 +96,11 @@ public class PDPageTest extends BaseTest {
         Assert.assertEquals(final_count, initial_count, "final product count does not match the initial count product!!.....");
         Assert.assertTrue(result, "The filtering and removing process worked as expected");
     }
+
+    @Test
+    public void verify_Privacy_Policy() {
+        String text = homePage.view_Cookies_Privacy_Policy();
+        Assert.assertEquals(text, "Privacy policy");
+    }
+
 }

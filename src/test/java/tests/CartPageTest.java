@@ -3,6 +3,10 @@ package tests;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
+import java.util.Arrays;
+import java.util.HashSet;
+import java.util.Set;
+
 import static Locators.CheckoutPageLocators.*;
 import static Locators.PDPageLocators.*;
 
@@ -47,5 +51,15 @@ public class CartPageTest extends BaseTest {
         double finalrate = CartPage.cleanAndParsePrice(finalratecount);
         System.out.println(finalrate);
         Assert.assertNotEquals(initialrate, finalrate, "product rate count should be different after increasing the count");
+    }
+
+    @Test
+    public void verify_decline_Cookies() {
+        String[] cookiearray = prop.getProperty("imp_cookies").split(",");
+        Set<String> expectedCookies = new HashSet<>(Arrays.asList(cookiearray));
+        Set<String> actualCookieNames = homePage.decline_Cookies();
+        for (String expectedCookie : expectedCookies) {
+            Assert.assertTrue(actualCookieNames.contains(expectedCookie), "Missing cookie: " + expectedCookie);
+        }
     }
 }
