@@ -1,11 +1,10 @@
 package tests;
 
 import org.testng.annotations.Test;
-import Pages.Register_page;
 
 public class RegisterPageTest extends BaseTest {
 
-    @Test(enabled = false)
+    @Test
     public void Create_Account() {
         String firstName = prop.getProperty("firstname");
         String lastName = prop.getProperty("lastname");

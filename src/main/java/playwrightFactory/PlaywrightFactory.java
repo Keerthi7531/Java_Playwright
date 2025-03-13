@@ -31,7 +31,7 @@ public class PlaywrightFactory {
         context.clearCookies();
         page = context.newPage();
         page.navigate(prop.getProperty("url"));
-        page.setViewportSize(1320, 1750);
+        page.setViewportSize(1350, 1750);
         return page;
     }
 
