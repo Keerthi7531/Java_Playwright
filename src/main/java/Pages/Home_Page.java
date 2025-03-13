@@ -2,6 +2,7 @@ package Pages;
 
 import static Locators.HomePageLocators.*;
 
+import Locators.HomePageLocators;
 import com.google.gson.Gson;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
@@ -107,6 +108,7 @@ public class Home_Page extends PlaywrightFactory {
         });
         String termstext = newPage.locator(termpolicyheading).textContent();
         page.keyboard().press("Control+Tab");
+        page.locator(home_page_logo).click();
         return termstext;
     }
 

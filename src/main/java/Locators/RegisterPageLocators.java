@@ -11,7 +11,7 @@ public class RegisterPageLocators {
     public static String createacc_submit_btn = "//button[contains(.,\"Create account\")]";
     public static String login_email_address = "//input[@id=\"login_email_address\"]";
     public static String login_password = "//input[@id=\"login_password\"]";
-    public static String login_btn = "(//button[contains(.,'Sign in')])[1]";
+    public static String login_btn = "(//p[@class='submit form-group'])[1]";
     public static String signin_btn = "//a[@class=\"toggle mobile-hide\"]";
     //Manage addresses
     public static String manageaddresses = "//a[contains(.,'Manage addresses')]";

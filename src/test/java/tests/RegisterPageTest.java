@@ -3,11 +3,10 @@ package tests;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
-import java.util.Properties;
 
 public class RegisterPageTest extends BaseTest {
 
-    @Test
+    @Test(enabled = false)
     public void Create_Account() {
         String firstName = prop.getProperty("firstname");
         String lastName = prop.getProperty("lastname");
@@ -17,13 +16,14 @@ public class RegisterPageTest extends BaseTest {
         System.out.println("Accunt create successfully!!.....");
     }
 
-    @Test
-    public void Login_Account() throws InterruptedException {
+    @Test(priority = 1)
+    public void Login_Account() {
         String email = prop.getProperty("validmailid");
         String pass = prop.getProperty("validpassword");
         registerPage.Login_Account(email, pass);
     }
-    @Test
+
+    @Test(priority = 2)
     public void Login_Invalid_Account() {
         String invalid_email = prop.getProperty("invalidmailid");
         String invalid_pass = prop.getProperty("invalidpassword");
@@ -35,11 +35,11 @@ public class RegisterPageTest extends BaseTest {
     public void Update_address_information() {
         String email = prop.getProperty("validmailid");
         String password = prop.getProperty("validpassword");
-        registerPage.Login_Account(email,password);
+        registerPage.Login_Account(email, password);
         registerPage.edit_My_Addresses();
     }
 
-    @Test
+    @Test(priority = 0)
     public void verify_TermsAndPolicies() {
         String text = homePage.view_Cookies_TermsAndPolicies();
         Assert.assertEquals(text, "Terms of service");

@@ -26,17 +26,19 @@ public class Register_page {
 
     public void Login_Account(String mailid, String pass) {
         page.locator(signin_btn).click();
-        page.locator(login_email_address).type(mailid);
-        page.locator(login_password).type(pass);
+        page.locator(login_email_address).fill(mailid);
+        page.locator(login_password).fill(pass);
+        page.waitForTimeout(1000);
         page.locator(login_btn).click();
         page.locator(home_page_logo).click();
-        page.waitForTimeout(10000);
+        page.waitForTimeout(1000);
 
     }
     public void login_invalid_account(String invalid_mailid, String invalid_pass) {
         page.locator(signin_btn).click();
         page.locator(login_email_address).fill(invalid_mailid);
         page.locator(login_password).fill(invalid_pass);
+        page.waitForTimeout(1000);
         page.locator(login_btn).click();
 
     }
