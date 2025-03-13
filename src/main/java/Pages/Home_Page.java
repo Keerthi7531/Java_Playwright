@@ -2,9 +2,16 @@ package Pages;
 
 import static Locators.HomePageLocators.*;
 
+import com.google.gson.Gson;
+import com.google.gson.JsonArray;
+import com.google.gson.JsonObject;
 import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
 import playwrightFactory.PlaywrightFactory;
+
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
 
 public class Home_Page extends PlaywrightFactory {
     private Page page = null;
@@ -57,32 +64,50 @@ public class Home_Page extends PlaywrightFactory {
         search.press("Enter");
     }
 
-    public boolean accept_Cookies() {
+    public Set<String> accept_Cookies() {
         page.locator(accept_cookies).click();
-        return true;
+        page.waitForTimeout(2000);
+        List cookies = page.context().cookies();
+        Gson gson = new Gson();
+        JsonArray jsonCookies = gson.toJsonTree(cookies).getAsJsonArray();
+        Set<String> actualCookieNames = new HashSet<>();
+        for (int i = 0; i < jsonCookies.size(); i++) {
+            JsonObject cookieObj = jsonCookies.get(i).getAsJsonObject();
+            actualCookieNames.add(cookieObj.get("name").getAsString());
+        }
+        return actualCookieNames;
     }
 
-    public boolean decline_Cookies() {
+    public Set<String> decline_Cookies() {
         page.locator(decline_cookies).click();
-        return true;
+        page.waitForTimeout(2000);
+        List cookies = page.context().cookies();
+        Gson gson = new Gson();
+        JsonArray jsonCookies = gson.toJsonTree(cookies).getAsJsonArray();
+        Set<String> actualCookieNames = new HashSet<>();
+        for (int i = 0; i < jsonCookies.size(); i++) {
+            JsonObject cookieObj = jsonCookies.get(i).getAsJsonObject();
+            actualCookieNames.add(cookieObj.get("name").getAsString());
+        }
+        return actualCookieNames;
     }
 
-    public String view_Cookies_Privacy_Policy(String policy) {
+    public String view_Cookies_Privacy_Policy() {
         Page newPage = page.context().waitForPage(() -> {
             page.locator(cookies_privacypolicy).click();
         });
-
-        newPage.navigate(policy);
-        return newPage.locator(privacy_policy_heading).textContent();
+        String policytext = newPage.locator(privacy_policy_heading).textContent();
+        page.keyboard().press("Control+Tab");
+        return policytext;
     }
 
-    public String view_Cookies_TermsAndPolicies(String termsurl) {
+    public String view_Cookies_TermsAndPolicies() {
         Page newPage = page.context().waitForPage(() -> {
             page.locator(cookies_termsofservice).click();
         });
-
-        newPage.navigate(termsurl);
-        return newPage.locator(termpolicyheading).textContent();
+        String termstext = newPage.locator(termpolicyheading).textContent();
+        page.keyboard().press("Control+Tab");
+        return termstext;
     }
 
 }

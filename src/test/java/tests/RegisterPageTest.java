@@ -1,6 +1,9 @@
 package tests;
 
+import org.testng.Assert;
 import org.testng.annotations.Test;
+
+import java.util.Properties;
 
 public class RegisterPageTest extends BaseTest {
 
@@ -34,5 +37,11 @@ public class RegisterPageTest extends BaseTest {
         String password = prop.getProperty("validpassword");
         registerPage.Login_Account(email,password);
         registerPage.edit_My_Addresses();
+    }
+
+    @Test
+    public void verify_TermsAndPolicies() {
+        String text = homePage.view_Cookies_TermsAndPolicies();
+        Assert.assertEquals(text, "Terms of service");
     }
 }

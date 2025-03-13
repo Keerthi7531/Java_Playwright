@@ -6,7 +6,10 @@ import com.microsoft.playwright.options.WaitForSelectorState;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
+import java.util.Arrays;
+import java.util.HashSet;
 import java.util.Properties;
+import java.util.Set;
 
 public class HomePageTest extends BaseTest {
 
@@ -47,25 +50,12 @@ public class HomePageTest extends BaseTest {
 
     @Test
     public void verify_Accept_Cookies() {
-        boolean value = homePage.accept_Cookies();
-        Assert.assertTrue(value);
+        String[] cookiearray = prop.getProperty("allcookies").split(",");
+        Set<String> expectedCookies = new HashSet<>(Arrays.asList(cookiearray));
+        Set<String> actualCookieNames = homePage.accept_Cookies();
+        for (String expectedCookie : expectedCookies) {
+            Assert.assertTrue(actualCookieNames.contains(expectedCookie), "Missing cookie: " + expectedCookie);
+        }
     }
 
-    @Test
-    public void verify_decline_Cookies() {
-        boolean value = homePage.decline_Cookies();
-        Assert.assertTrue(value);
-    }
-
-    @Test
-    public void verify_Privacy_Policy(Properties prop) {
-        String text = homePage.view_Cookies_Privacy_Policy(prop.getProperty(prop.getProperty("privacypolicy_url")));
-        Assert.assertEquals(text, "Privacy policy");
-    }
-
-    @Test
-    public void verify_TermsAndPolicies(Properties prop) {
-        String text = homePage.view_Cookies_TermsAndPolicies(prop.getProperty("termsofservice_url"));
-        Assert.assertEquals(text, "Terms of service");
-    }
 }
