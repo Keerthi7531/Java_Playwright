@@ -61,7 +61,7 @@ public class PDPageTest extends BaseTest {
     }
 
     @Test
-    public void verify_Grid_view() {
+    public void verify_grid_view() {
         boolean isCollectionVisible = productPage.product_grid_view();
         Assert.assertTrue(isCollectionVisible, "The product collection has not changed to the grid view format.");
     }
