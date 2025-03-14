@@ -39,6 +39,7 @@ public class RegisterPageTest extends BaseTest {
         registerPage.edit_My_Addresses();
     }
 
+
     @Test(enabled = false)
     public void verify_TermsAndPolicies() {
         String text = homePage.view_Cookies_TermsAndPolicies();
