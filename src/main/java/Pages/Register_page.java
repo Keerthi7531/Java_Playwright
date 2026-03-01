@@ -47,7 +47,7 @@ public class Register_page {
         page.waitForLoadState();
         page.locator(manageaddresses).click();
         page.click(editaddress);
-        page.fill(address_firstname,"Rajeshkumar");
+        page.fill(address_firstname,"keerthikumar");
         page.fill(address_lastname,"mm");
         page.fill(company,"Wissend");
         page.click(countrydropdown);
@@ -55,7 +55,7 @@ public class Register_page {
         page.fill(address1,"sample address for address box");
         page.fill(zipcode,"600XXX");
         page.fill(city,"chennai");
-        page.fill(phonenumber,"9876543210");
+        page.fill(phonenumber,"9876545378");
         page.click(setdefaultaddress);
         page.click(saveaddress);
     }

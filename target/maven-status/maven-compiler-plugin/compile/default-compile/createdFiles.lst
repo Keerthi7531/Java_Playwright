@@ -1,0 +1,14 @@
+Locators\CheckoutPageLocators.class
+Utils\LoggerUtils.class
+Pages\Product_Page.class
+Pages\Home_Page.class
+Pages\Register_page.class
+Locators\RegisterPageLocators.class
+Pages\Cart_Page.class
+playwrightFactory\PlaywrightFactory.class
+Locators\PLPageLocators.class
+Locators\HomePageLocators.class
+playwrightFactory\ConfigReader.class
+Locators\CartPageLocators.class
+Utils\Excel_Reader.class
+Locators\PDPageLocators.class

@@ -1,0 +1,5 @@
+tests\PDPageTest.class
+tests\BaseTest.class
+tests\CartPageTest.class
+tests\HomePageTest.class
+tests\RegisterPageTest.class

@@ -40,6 +40,7 @@ public class RegisterPageTest extends BaseTest {
     }
 
 
+
     @Test(enabled = false)
     public void verify_TermsAndPolicies() {
         String text = homePage.view_Cookies_TermsAndPolicies();
